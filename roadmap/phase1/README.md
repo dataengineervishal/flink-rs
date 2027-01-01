@@ -44,21 +44,23 @@ them distributed, so the interfaces are designed for that from the start ([00-ar
 
 ## Iterations
 
-| # | Iteration | Status | Depends on | Rough size |
-|---|---|---|---|---|
-| 00 | [Architecture and engine contracts](00-architecture.md) | in progress | – | 1–2 weeks |
-| 01 | [Binlog framing](01-binlog-framing.md) | done | – | done |
-| 02 | [Row decoding into Arrow](02-row-decoding.md) | in progress | 01 | 2–3 weeks left |
-| 03 | [MySQL replication client](03-replication-client.md) | not started | 01 | 3–4 weeks |
-| 04 | [Schema tracking and DDL](04-schema-tracking.md) | not started | 02, 03 | 4–5 weeks |
-| 05 | [Runtime core: tasks, channels, backpressure](05-runtime-core.md) | not started | 00 | 4–6 weeks |
-| 06 | [Checkpointing, state and recovery](06-checkpointing-state.md) | not started | 05 | 4–6 weeks |
-| 07 | [Initial snapshot (full load)](07-initial-snapshot.md) | not started | 03, 04, 06 | 5–7 weeks |
-| 08 | [Iceberg writer](08-iceberg-writer.md) | not started | 02, 05 | 4–6 weeks |
-| 09 | [Iceberg commit protocol and exactly-once](09-iceberg-commit.md) | not started | 06, 08 | 3–4 weeks |
-| 10 | [Pipeline definition, CLI and operations](10-pipeline-cli-operations.md) | not started | 05 | 3–4 weeks |
-| 11 | [Testing strategy and infrastructure](11-testing-strategy.md) | not started | – (grows with each) | ongoing |
-| 12 | [Parity, benchmarks and release criteria](12-parity-benchmarks-release.md) | not started | all | 3–4 weeks |
+| # | Iteration | Status | Tasks done | Depends on | Rough size |
+|---|---|---|---|---|---|
+| 00 | [Architecture and engine contracts](00-architecture.md) | in progress | 1/6 | – | 1–2 weeks |
+| 01 | [Binlog framing](01-binlog-framing.md) | in progress | 4/11 | – | 1–2 weeks left |
+| 02 | [Row decoding into Arrow](02-row-decoding.md) | in progress | 4/15 | 01 | 2–3 weeks left |
+| 03 | [MySQL replication client](03-replication-client.md) | not started | 0/9 | 01 | 3–4 weeks |
+| 04 | [Schema tracking and DDL](04-schema-tracking.md) | not started | 0/8 | 02, 03 | 4–5 weeks |
+| 05 | [Runtime core: tasks, channels, backpressure](05-runtime-core.md) | not started | 0/8 | 00 | 4–6 weeks |
+| 06 | [Checkpointing, state and recovery](06-checkpointing-state.md) | not started | 0/8 | 05 | 4–6 weeks |
+| 07 | [Initial snapshot (full load)](07-initial-snapshot.md) | not started | 0/9 | 03, 04, 06 | 5–7 weeks |
+| 08 | [Iceberg writer](08-iceberg-writer.md) | not started | 0/9 | 02, 05 | 4–6 weeks |
+| 09 | [Iceberg commit protocol and exactly-once](09-iceberg-commit.md) | not started | 0/6 | 06, 08 | 3–4 weeks |
+| 10 | [Pipeline definition, CLI and operations](10-pipeline-cli-operations.md) | not started | 0/7 | 05 | 3–4 weeks |
+| 11 | [Testing strategy and infrastructure](11-testing-strategy.md) | in progress | 2/9 | – (grows with each) | ongoing |
+| 12 | [Parity, benchmarks and release criteria](12-parity-benchmarks-release.md) | not started | 0/13 | all | 3–4 weeks |
+
+**Tasks done** counts the ticked tasks in each iteration file (Phase 1: 11 of 118).
 
 Sizes are for one experienced engineer and include tests; iterations without a dependency path between them run
 in parallel. With three to four people, Phase 1 is roughly 6–9 months.

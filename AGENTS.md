@@ -36,8 +36,14 @@ optimized form, as long as correctness is not traded for it.
 
 ## 3. Correct and tested
 
-- Follow the plan in [roadmap/](roadmap/README.md): work on tasks by id (`P1-I03-T02`), respect dependencies, and
-  update the iteration's status and task checkboxes in the same pull request.
+- Follow the plan in [roadmap/](roadmap/README.md): work on tasks by id (`P1-I03-T02`) and respect dependencies.
+- **Keep the roadmap marked.** In the same commit or pull request that completes work:
+  - tick the task (`- [ ]` → `- [x]`) and append the commit or pull request that did it, for example ``(`ba190da`)``;
+  - update the iteration's **Status** line (`not started` → `in progress` → `done`) and any status column inside the
+    file (for example the type table in `02-row-decoding.md`: ⬜ → ✅);
+  - update the **Tasks done** count and **Status** in the phase's `README.md` table;
+  - add a task for any work found along the way instead of doing it unrecorded, and never delete a finished task.
+  Work that is not marked in the roadmap is not done.
 - Every behavior has a test with exact assertions. For a fix or a new check, show that the test fails without it.
 - Parity tests compare with an authoritative reference (MySQL itself, `mysqlbinlog`, a second Iceberg reader),
   never with a copy of our own logic.

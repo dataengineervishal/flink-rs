@@ -9,61 +9,66 @@
 Decode the row images of every MySQL column type into Arrow arrays, with values identical to what MySQL returns,
 and faster per core than the Java decoder Flink CDC uses.
 
-## Done
-
-- `RowDecoder`: write, update (before and after) and delete row events into Arrow `RecordBatch`es.
-- Arrow types from the TABLE_MAP metadata (`binlog_row_metadata=MINIMAL` gives signedness and collations).
-- Integers (signed and unsigned), `FLOAT`, `DOUBLE`, `DECIMAL` up to 65 digits (`Decimal128`/`Decimal256`),
-  `YEAR`, `DATE`, `TIME`, `DATETIME`, `TIMESTAMP` with 0–6 fractional digits, `CHAR`, `VARCHAR`, `TEXT`, `BINARY`,
-  `VARBINARY`, `BLOB`.
-- Parity test: every value of `testdata/all-types.binlog` equals `mysqlbinlog -vv`'s decoding.
-
 ## Type mapping
 
-| MySQL | Arrow | Notes |
-|---|---|---|
-| `TINYINT` … `BIGINT` | `Int8` … `Int64` / `UInt8` … `UInt64` | `MEDIUMINT` → 32 bits |
-| `FLOAT`, `DOUBLE` | `Float32`, `Float64` | |
-| `DECIMAL(p,s)` | `Decimal128(p,s)`, `Decimal256(p,s)` for `p > 38` | |
-| `YEAR` | `Int16` | zero year → 0 |
-| `DATE` | `Date32` | zero and invalid dates → NULL, counted |
-| `TIME` | `Duration(µs)` | −838:59:59 … 838:59:59 |
-| `DATETIME` | `Timestamp(µs)` | no time zone; zero → NULL |
-| `TIMESTAMP` | `Timestamp(µs, UTC)` | zero → NULL |
-| `CHAR`, `VARCHAR`, `TEXT` | `Utf8` (`LargeUtf8` over 2 GiB per batch) | transcoded to UTF-8 from the column's charset |
-| `BINARY`, `VARBINARY`, `BLOB` | `Binary` | `BINARY(n)` padded to `n` |
-| `ENUM` | `Utf8` (value name) | names from the schema ([04](04-schema-tracking.md)) or `FULL` metadata |
-| `SET` | `Utf8` (comma-joined names) | as MySQL returns it |
-| `BIT(n)` | `Boolean` for `BIT(1)`, else `Binary` | configurable to `UInt64` |
-| `JSON` | `Utf8` (JSON text) | MySQL binary JSON decoded to text |
-| spatial | `Binary` (WKB) | MySQL's SRID prefix kept in metadata |
+| MySQL | Arrow | Notes | Status |
+|---|---|---|---|
+| `TINYINT` … `BIGINT` | `Int8` … `Int64` / `UInt8` … `UInt64` | `MEDIUMINT` → 32 bits | ✅ done |
+| `FLOAT`, `DOUBLE` | `Float32`, `Float64` | | ✅ done |
+| `DECIMAL(p,s)` | `Decimal128(p,s)`, `Decimal256(p,s)` for `p > 38` | | ✅ done |
+| `YEAR` | `Int16` | zero year → 0 | ✅ done |
+| `DATE` | `Date32` | zero and invalid dates → NULL, counted | ✅ done |
+| `TIME` | `Duration(µs)` | −838:59:59 … 838:59:59 | ✅ done |
+| `DATETIME` | `Timestamp(µs)` | no time zone; zero → NULL | ✅ done |
+| `TIMESTAMP` | `Timestamp(µs, UTC)` | zero → NULL | ✅ done |
+| `CHAR`, `VARCHAR`, `TEXT` | `Utf8` (`LargeUtf8` over 2 GiB per batch) | transcoded to UTF-8 from the column's charset | ✅ UTF-8 / ASCII text; other charsets P1-I02-T08 |
+| `BINARY`, `VARBINARY`, `BLOB` | `Binary` | `BINARY(n)` padded to `n` | ✅ done |
+| `ENUM` | `Utf8` (value name) | names from the schema ([04](04-schema-tracking.md)) or `FULL` metadata | ⬜ P1-I02-T06 |
+| `SET` | `Utf8` (comma-joined names) | as MySQL returns it | ⬜ P1-I02-T06 |
+| `BIT(n)` | `Boolean` for `BIT(1)`, else `Binary` | configurable to `UInt64` | ⬜ P1-I02-T07 |
+| `JSON` | `Utf8` (JSON text) | MySQL binary JSON decoded to text | ⬜ P1-I02-T05 |
+| spatial | `Binary` (WKB) | MySQL's SRID prefix kept in metadata | ⬜ P1-I02-T07 |
 
 ## Tasks
 
-- [ ] **P1-I02-T01** `JSON`: decode MySQL's binary JSON (objects, arrays, literals, integers, doubles, strings,
+Done:
+
+- [x] **P1-I02-T01** `RowDecoder`: write, update (before and after) and delete row events into Arrow
+  `RecordBatch`es. (`ba190da`)
+- [x] **P1-I02-T02** Arrow types from the TABLE_MAP metadata (`binlog_row_metadata=MINIMAL` gives signedness and
+  collations); column metadata, nullability and optional metadata parsed. (`ba190da`)
+- [x] **P1-I02-T03** Integers (signed and unsigned), `FLOAT`, `DOUBLE`, `DECIMAL` up to 65 digits, `YEAR`, `DATE`,
+  `TIME`, `DATETIME`, `TIMESTAMP` with 0–6 fractional digits, `CHAR`, `VARCHAR`, `TEXT`, `BINARY`, `VARBINARY`,
+  `BLOB` (UTF-8 and ASCII-compatible text). (`ba190da`)
+- [x] **P1-I02-T04** Parity test: every value of `testdata/all-types.binlog` (MySQL 8.0) equals `mysqlbinlog -vv`'s
+  decoding; verified to fail on planted decoding bugs. (`ba190da`)
+
+To do:
+
+- [ ] **P1-I02-T05** `JSON`: decode MySQL's binary JSON (objects, arrays, literals, integers, doubles, strings,
   opaque values such as dates and decimals) to JSON text, written straight into the string builder without an
   intermediate tree. Parity cases: nesting, large documents, every scalar type, Unicode escapes.
-- [ ] **P1-I02-T02** `ENUM` and `SET`: index and bitmask to names, from the schema registry or `FULL` metadata
+- [ ] **P1-I02-T06** `ENUM` and `SET`: index and bitmask to names, from the schema registry or `FULL` metadata
   (`ENUM_STR_VALUE`, `SET_STR_VALUE`).
-- [ ] **P1-I02-T03** `BIT(n)` and spatial types.
-- [ ] **P1-I02-T04** Character sets: transcode `latin1` (cp1252), `utf8mb3`, `ascii`, `ucs2`, `utf16`, `utf32`,
+- [ ] **P1-I02-T07** `BIT(n)` and spatial types.
+- [ ] **P1-I02-T08** Character sets: transcode `latin1` (cp1252), `utf8mb3`, `ascii`, `ucs2`, `utf16`, `utf32`,
   `gbk`, `big5`, … to UTF-8 from the collation id (`encoding_rs`, MIT/Apache); UTF-8 columns validated, not
   copied. Collation-id → charset table generated from MySQL's documented list.
-- [ ] **P1-I02-T05** Pre-5.6.4 temporal types (`DATETIME`, `TIME`, `TIMESTAMP` without fractions) still written
+- [ ] **P1-I02-T09** Pre-5.6.4 temporal types (`DATETIME`, `TIME`, `TIMESTAMP` without fractions) still written
   for old tables.
-- [ ] **P1-I02-T06** Names and types from the schema registry once [04](04-schema-tracking.md) lands; `FULL`
+- [ ] **P1-I02-T10** Names and types from the schema registry once [04](04-schema-tracking.md) lands; `FULL`
   metadata used when present and checked against it.
-- [ ] **P1-I02-T07** Partial row images (`binlog_row_image=MINIMAL`/`NOBLOB`): reject at start-up in Phase 1
+- [ ] **P1-I02-T11** Partial row images (`binlog_row_image=MINIMAL`/`NOBLOB`): reject at start-up in Phase 1
   (preflight in [03](03-replication-client.md)); design notes for later support.
-- [ ] **P1-I02-T08** **Performance**: decode with no per-value allocation (builders reserved per batch, strings
+- [ ] **P1-I02-T12** **Performance**: decode with no per-value allocation (builders reserved per batch, strings
   appended from the event buffer), column-wise dispatch chosen once per TABLE_MAP, the update before-image
   optionally skipped. Criterion benchmarks per type family; target ≥ 5× the Java decoder per core on the
   benchmark workload ([benchmarking](../../benchmarking/phase1/scenarios.md), B-DEC).
-- [ ] **P1-I02-T09** Parallel decoding: events decoded on the worker pool with sequence numbers and reordered,
+- [ ] **P1-I02-T13** Parallel decoding: events decoded on the worker pool with sequence numbers and reordered,
   so one hot table does not bound throughput to one core.
-- [ ] **P1-I02-T10** Fixtures for MySQL 5.7, 8.0 and 8.4 generated by `testdata/generate-*.sh`, each with its
+- [ ] **P1-I02-T14** Fixtures for MySQL 5.7, 8.0 and 8.4 generated by `testdata/generate-*.sh`, each with its
   `mysqlbinlog` reference; the parity test runs on all.
-- [ ] **P1-I02-T11** Property test: random rows of random schemas inserted into MySQL, decoded, compared with
+- [ ] **P1-I02-T15** Property test: random rows of random schemas inserted into MySQL, decoded, compared with
   `SELECT` results (in the integration suite, [11](11-testing-strategy.md)).
 
 ## Acceptance

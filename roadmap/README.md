@@ -21,8 +21,11 @@ dependencies and open questions, and it is done when its acceptance criteria pas
 
 - **Task ids** are `P<phase>-I<iteration>-T<task>`, for example `P1-I03-T02`. Reference them in issues, branches
   and pull requests.
-- **Status** at the top of each iteration file: `not started`, `in progress`, `done`. Update it in the pull
-  request that changes it.
+- **Status** at the top of each iteration file: `not started`, `in progress`, `done`.
+- **Marking completed work:** a finished task is ticked (`- [x]`) with the commit or pull request that did it, for
+  example ``(`ba190da`)``; status columns inside a file use ✅ (done) and ⬜ (to do) with the task id; each phase's
+  `README.md` shows the status and the tasks done per iteration. All of it is updated in the same commit or pull
+  request as the work ([AGENTS.md](../AGENTS.md)). Finished tasks are never deleted.
 - **Picking up work:** comment on the iteration's tracking issue (or open one), take tasks whose dependencies are
   done, and keep the iteration file in step with what was built.
 - **Changing the plan:** plans are proposals; change them by pull request, discussed in the open

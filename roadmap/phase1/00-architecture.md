@@ -97,7 +97,7 @@ transaction. A transaction larger than a batch delays the barrier; that is accep
   building, Parquet encoding and compression. Never block an async task with CPU work, never run I/O on the pool.
 - The binlog stream is read by one task and split into events without decoding; decoding runs in parallel on the
   pool with sequence numbers, and results are reordered before routing, so per-table order is kept
-  ([02](02-row-decoding.md), T-parallel).
+  ([02](02-row-decoding.md), P1-I02-T13).
 
 ### Memory model
 
@@ -124,8 +124,10 @@ transaction. A transaction larger than a batch delays the barrier; that is accep
   test (generator source → pass-through → collecting sink).
 - [ ] **P1-I00-T03** Decide and document the batch size defaults with a micro-benchmark (rows per batch vs
   throughput and memory).
-- [ ] **P1-I00-T04** Add the crate skeletons listed above, each with `publish = false` and its README.
-- [ ] **P1-I00-T05** Architecture decision records in `roadmap/phase1/adr/` for each choice above (one file per
+- [x] **P1-I00-T04** Cargo workspace with `flink-rs-core` and `flink-rs-mysql-binlog`, `publish = false`,
+  lints and release rules. (`0ce36c2`)
+- [ ] **P1-I00-T05** Skeletons of the remaining crates listed above, each with its README.
+- [ ] **P1-I00-T06** Architecture decision records in `roadmap/phase1/adr/` for each choice above (one file per
   decision, immutable once accepted; a later ADR supersedes).
 
 ## Acceptance
