@@ -21,7 +21,8 @@ databases into lakehouse tables first, then more sources, sinks and a general st
 | 4 | Distributed runtime: barrier checkpoints, keyed state, rescaling |
 | 5 | SQL on Apache DataFusion™ |
 
-Details in [docs/roadmap.md](docs/roadmap.md).
+Plans per phase, with iterations anyone can pick up, are in [roadmap/](roadmap/README.md); benchmark plans
+and results against Apache Flink are in [benchmarking/](benchmarking/README.md).
 
 ## Layout
 
@@ -41,7 +42,8 @@ Rust 1.88 or newer.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the engineering rules in
+[AGENTS.md](AGENTS.md), which apply to people and AI agents alike.
 
 ## License
 

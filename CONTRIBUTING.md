@@ -51,6 +51,8 @@ Dependencies follow the [ASF third-party license policy](https://www.apache.org/
 
 ## Changes
 
+- Pick tasks from [roadmap/](roadmap/README.md) and follow the engineering rules in [AGENTS.md](AGENTS.md),
+  including "most optimized implementation" and benchmarks for hot paths.
 - One topic per pull request, with tests for new behavior.
 - `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass before review.
 - Commit titles: `[component] Description`, for example `[mysql-binlog] Skip row events of uncaptured tables`.
