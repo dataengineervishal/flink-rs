@@ -10,7 +10,8 @@ What has to exist to run [scenarios.md](scenarios.md) reproducibly. Parts are sh
 - **Storage and catalog:** MinIO and an Iceberg REST catalog for local runs; S3 and a managed catalog for cloud
   runs (the storage request counts matter there).
 - **Systems under test**, each in a container with the same CPU and memory limits:
-  - Flink (pinned release) with Flink CDC's MySQL pipeline connector and Iceberg sink, JobManager + one
+  - Flink and Flink CDC built from a recent `master` (commits recorded) with Flink CDC's MySQL pipeline
+    connector and Iceberg sink, JobManager + one
     TaskManager, configuration committed in `benchmarking/phase1/flink/`.
   - flink-rs (release build, pinned commit), configuration in `benchmarking/phase1/flink-rs/`.
 - **Host:** the same machine type for every run; CPU frequency scaling and turbo settings recorded.

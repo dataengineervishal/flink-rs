@@ -16,7 +16,8 @@ them.
    those limits.
 2. **Same work.** Same source data, workload, tables, sink configuration (format version, partition spec, target
    file size, compression), checkpoint interval and delivery guarantee.
-3. **Flink configured well.** Flink and Flink CDC use current releases and documented best practice for the
+3. **Flink configured well.** Flink and Flink CDC are built from a recent `master` (commit recorded; see
+   [../roadmap/flink-sync.md](../roadmap/flink-sync.md)) and use documented best practice for the
    resources (parallelism, TaskManager memory, G1, object reuse, checkpoint settings); the configuration is
    committed with the results. A benchmark that handicaps Flink is not a result.
 4. **Steady state and warm-up.** Report steady-state numbers after a warm-up (JIT for Flink, caches for both);

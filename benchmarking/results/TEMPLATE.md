@@ -9,7 +9,7 @@
 | | Version |
 |---|---|
 | flink-rs | commit `<sha>` |
-| Apache Flink / Flink CDC | `<x.y.z>` / `<x.y.z>` |
+| Apache Flink / Flink CDC | `master` at `<commit>` / `master` at `<commit>` (or a release, with the reason) |
 | JDK / Rust | `<version>` / `<version>` |
 | MySQL | `<version>` |
 | Catalog / storage | `<type and version>` |

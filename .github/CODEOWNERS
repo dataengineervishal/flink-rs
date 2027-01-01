@@ -1,0 +1,27 @@
+# Copyright 2027 The flink-rs Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Changes to the plan, the rules and the build need a PMC review (AGENTS.md, rule 7).
+/roadmap/                @dataengineervishal
+/benchmarking/phase1/    @dataengineervishal
+/AGENTS.md               @dataengineervishal
+/CLAUDE.md               @dataengineervishal
+/GOVERNANCE.md           @dataengineervishal
+/CONTRIBUTING.md         @dataengineervishal
+/LICENSE                 @dataengineervishal
+/NOTICE                  @dataengineervishal
+/Cargo.toml              @dataengineervishal
+/deny.toml               @dataengineervishal
+/.licenserc.yaml         @dataengineervishal
+/.github/                @dataengineervishal

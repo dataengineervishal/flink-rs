@@ -33,6 +33,9 @@ possibly proposed to the Apache Incubator.
 - **Contributors:** anyone who sends a change, a review, documentation or a bug report.
 - **Maintainers:** contributors with merge rights, chosen by vote of the existing maintainers for sustained,
   quality contributions. Merit is personal and does not transfer with employment.
+- **Project Management Committee (PMC):** decides the roadmap, approves any deviation from it and any change to
+  the project rules ([AGENTS.md](AGENTS.md), rule 7), and votes in new PMC members. Until the project joins the
+  ASF this is the project's own committee, not an ASF PMC. Members: @dataengineervishal.
 
 ## Releases
 
