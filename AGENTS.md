@@ -65,3 +65,91 @@ optimized form, as long as correctness is not traded for it.
 - Commit titles `[component] Description`; one topic per pull request.
 - Commits are authored by the person responsible for them. An AI tool is disclosed as the ASF generative tooling
   guidance asks (<https://www.apache.org/legal/generative-tooling.html>), never as a co-author.
+
+## 6. Follow the Apache Incubator rules, always
+
+flink-rs is run as an Apache podling would be, so that it can join The Apache Software Foundation without rework.
+When a question is not answered here, the ASF policy is the answer; an agent that cannot follow a rule stops and
+asks the PMC (rule 7) instead of working around it.
+
+- **The Apache Way:** open, public discussion; decisions by consensus; merit earned by individuals, not companies;
+  community over code. Policy: <https://incubator.apache.org/policy/incubation.html>, guides:
+  <https://incubator.apache.org/guides/>.
+- **Licensing:** `LICENSE` and `NOTICE` kept correct (<https://infra.apache.org/licensing-howto.html>); headers,
+  dependencies and ported code as in rule 4.
+- **Contributor agreements:** contributions are made under the Apache License 2.0 (section 5); contributors sign
+  the ASF ICLA (and their employers a CCLA where needed) before the code is granted to the ASF.
+- **Trademarks:** "Apache", "Flink" and other ASF marks are used only as the trademark policy allows
+  (<https://www.apache.org/foundation/marks/>).
+- **Releases:** none before the project joins the ASF; after that, only source releases voted on by the PMC
+  (<https://www.apache.org/legal/release-policy.html>).
+- **Security:** vulnerabilities are reported and handled privately ([SECURITY.md](SECURITY.md)).
+
+## 7. No deviation from the roadmap without PMC approval
+
+- **Any deviation needs approval from the PMC before it is implemented**: a new task or iteration; a change of
+  scope, design, contracts (`roadmap/phase1/00-architecture.md`), order or acceptance criteria; a change to these
+  rules or to the benchmark targets. New tasks for work found along the way (rule 3) and new dependencies (rule 4)
+  are approved by the PMC too. The PMC is listed in [GOVERNANCE.md](GOVERNANCE.md), currently one member:
+  @dataengineervishal.
+- Ask in an issue or in the pull request, and record the approval there (a comment from a PMC member). An agent
+  asks its user, who must be or ask a PMC member.
+- `.github/CODEOWNERS` requires a PMC review for changes to the roadmap, benchmark plans, these rules, governance
+  and the build and dependency configuration.
+
+## 8. Disclose AI use, with the tool and the model
+
+Rule 5 requires disclosing AI tools; this is how. Every commit and every pull request says whether a generative AI
+tool was used, and if so which tool and model.
+
+- **Commits:** when an AI tool wrote or substantially shaped the change, the commit message ends with a trailer
+  naming the tool and the model with their exact names and versions:
+
+  ```
+  Generated-by: Claude Code (Claude Opus 5.5)
+  ```
+- **Pull requests:** fill in the AI section of the pull request template: used or not; tool and model; what it was
+  used for (code, tests, documentation, review); and that a person reviewed all of it. "Not used" is stated
+  explicitly.
+- The contributor remains responsible for the correctness, licensing and provenance of everything the tool
+  produced; no output that reproduces third-party code under an incompatible license.
+
+## 9. Real benchmarks, for whole functions and flows
+
+Micro-benchmarks alone do not count. Whenever possible, a change is measured on a complete function or flow, with
+real systems, against Apache Flink.
+
+- **Real systems:** a real MySQL server, real object storage and a real Iceberg catalog (local containers or
+  cloud), real binlog traffic from the workload generator. Mocks and in-memory fakes are for tests, not
+  benchmarks. Data stays synthetic (rule 1).
+- **Whole function or flow:** each completed function (for example "binlog → Arrow batches", "snapshot of a
+  table", "CDC into Iceberg") gets an end-to-end benchmark of that flow as soon as the flow runs, compared with the
+  equivalent Flink or Flink CDC flow on equal resources, following [benchmarking/README.md](benchmarking/README.md)
+  and `benchmarking/phase1/scenarios.md`.
+- **Recorded:** every run is a new folder in `benchmarking/results/` with versions, environment, configuration,
+  raw numbers and the parity check; results are never edited afterwards.
+- When a full-flow benchmark is not yet possible (the flow does not run end to end), the pull request says so and
+  names the roadmap task that will add it. Micro-benchmarks (rule 2, "Measured") are still required for hot paths.
+
+## 10. Stay in sync with Apache Flink
+
+flink-rs is meant to join the Apache Flink project, so it follows Flink and Flink CDC closely instead of drifting
+into its own dialect.
+
+- **Same concepts and names:** checkpoints, barriers, savepoints, operators, sources, sinks, backpressure and
+  watermarks mean what they mean in Flink, and the code uses Flink's terms.
+- **Same semantics:** delivery guarantees, the MySQL source's startup modes and incremental snapshot algorithm,
+  the Iceberg sink's commit protocol and table layout behave as in Flink CDC and Flink's Iceberg connector, unless
+  the roadmap records an intended difference approved by the PMC.
+- **Same surface where users meet it:** pipeline options follow Flink CDC's pipeline YAML, and metric names follow
+  Flink's (`busyTimeMsPerSecond`, `backPressuredTimeMsPerSecond`, `currentFetchEventTimeLag`, checkpoint metrics),
+  so configurations, dashboards and alerts carry over.
+- **Check the logic against upstream `master`:** when implementing or changing a component that has a Flink or
+  Flink CDC counterpart, or whenever behavior is in doubt, read the current `master` code of `apache/flink` and
+  `apache/flink-cdc` (not an older release), so the logic matches theirs and includes their newest fixes and
+  optimizations. Rustdoc of such a component names its counterpart (for example "corresponds to
+  `MySqlSourceReader` in Flink CDC").
+- **Give back:** fixes that also apply to Flink or Flink CDC are proposed upstream (JIRA issue and pull request),
+  as with FLINK-39200.
+- **Same behavior, not the same implementation:** matching Flink's behavior never means copying its
+  inefficiencies; how it is built is decided by rule 2.
