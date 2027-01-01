@@ -8,8 +8,9 @@ Software Foundation (ASF).
 The intent is to offer flink-rs to the Apache Flink project as a subproject, as Flink CDC was: built outside the
 ASF, then granted to it and accepted by the Flink PMC.
 
-1. **Private development** until a first pipeline works end to end.
-2. **Public development** on GitHub: all discussion and decisions in issues and pull requests.
+1. **Private start** (done): project rules, the Phase 1 plan and the first binlog crate.
+2. **Public development** on GitHub (current): all discussion and decisions in issues and pull requests, changes
+   to `main` only through reviewed pull requests.
 3. **Community**: contributors from more than one organization, a roadmap agreed in public.
 4. **Proposal** on dev@flink.apache.org, with a design document and a demonstration.
 5. **Grant**: a Software Grant Agreement from the copyright holders, ICLAs from contributors, and ASF
