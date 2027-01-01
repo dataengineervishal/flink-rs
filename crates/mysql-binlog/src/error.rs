@@ -48,6 +48,14 @@ pub enum Error {
         /// What is wrong.
         reason: &'static str,
     },
+    /// The rows of a row event cannot be decoded.
+    #[error("cannot decode rows of {table}: {reason}")]
+    Rows {
+        /// The table, as `database.table`.
+        table: String,
+        /// What is wrong.
+        reason: String,
+    },
 }
 
 /// Result of a binlog operation.

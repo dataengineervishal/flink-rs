@@ -19,13 +19,16 @@ members = ["crates/core", "crates/mysql-binlog"]
 [workspace.package]
 version = "0.0.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 license = "Apache-2.0"
 authors = ["The flink-rs Authors"]
 # Nothing is published before the project joins the ASF ("Flink" is an ASF trademark).
 publish = false
 
 [workspace.dependencies]
+arrow-array = "60.3"
+arrow-buffer = "60.3"
+arrow-schema = "60.3"
 flink-rs-core = { path = "crates/core" }
 thiserror = "2"
 

@@ -14,6 +14,8 @@
 
 use flink_rs_core::TableId;
 
+use crate::table_map::Column;
+
 /// Length of the common header every binlog event starts with (binlog format v4).
 pub const HEADER_LEN: usize = 19;
 
@@ -149,8 +151,8 @@ pub struct TableMap {
     pub table_id: u64,
     /// The table.
     pub table: TableId,
-    /// MySQL column type codes, in column order.
-    pub column_types: Vec<u8>,
+    /// The columns, in table order.
+    pub columns: Vec<Column>,
 }
 
 /// Kind of a row event.
@@ -171,6 +173,8 @@ pub struct RowsEvent<'a> {
     pub kind: RowsKind,
     /// Table id of the TABLE_MAP event this refers to.
     pub table_id: u64,
+    /// Whether the event has an extra-data block (version 2 row events).
+    pub has_extra_data: bool,
     /// Body after the table id: flags, extra data, column bitmaps and rows.
     pub payload: &'a [u8],
 }

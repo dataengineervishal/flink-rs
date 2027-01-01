@@ -94,7 +94,12 @@ fn decodes_the_events_needed_to_follow_the_stream() {
     assert_eq!(orders.table_id, 85);
     assert_eq!(orders.table, TableId::new("shop", "orders"));
     // INT, VARCHAR, NEWDECIMAL, DATETIME2
-    assert_eq!(orders.column_types, [3, 15, 246, 18]);
+    let types: Vec<u8> = orders.columns.iter().map(|c| c.type_code).collect();
+    assert_eq!(types, [3, 15, 246, 18]);
+    // id is the primary key; utf8mb4_0900_ai_ci (255) from the DEFAULT_CHARSET metadata
+    assert!(!orders.columns[0].nullable);
+    assert!(orders.columns[1].nullable);
+    assert_eq!(orders.columns[1].collation, Some(255));
 
     let xids: Vec<u64> = events
         .iter()

@@ -1,0 +1,365 @@
+# The proper term is pseudo_replica_mode, but we use this compatibility alias
+# to make the statement usable on server versions 8.0.24 and older.
+/*!50530 SET @@SESSION.PSEUDO_SLAVE_MODE=1*/;
+/*!50003 SET @OLD_COMPLETION_TYPE=@@COMPLETION_TYPE,COMPLETION_TYPE=0*/;
+DELIMITER /*!*/;
+# at 4
+#270101 17:57:46 server id 1  end_log_pos 126 CRC32 0x6be600d4 	Start: binlog v 4, server v 8.0.46 created 270101 17:57:46
+# at 126
+#270101 17:57:46 server id 1  end_log_pos 197 CRC32 0x249f71d2 	Previous-GTIDs
+# b3d7cbb4-05de-11f2-a32a-16b8fa410a9e:1-7
+# at 197
+#270101 17:57:46 server id 1  end_log_pos 276 CRC32 0x654cc1b2 	GTID	last_committed=0	sequence_number=1	rbr_only=yes	original_committed_timestamp=1798806466666002	immediate_commit_timestamp=1798806466666002	transaction_length=1319
+/*!50718 SET TRANSACTION ISOLATION LEVEL READ COMMITTED*//*!*/;
+# original_commit_timestamp=1798806466666002 (2027-01-01 17:57:46.666002 IST)
+# immediate_commit_timestamp=1798806466666002 (2027-01-01 17:57:46.666002 IST)
+/*!80001 SET @@session.original_commit_timestamp=1798806466666002*//*!*/;
+/*!80014 SET @@session.original_server_version=80046*//*!*/;
+/*!80014 SET @@session.immediate_server_version=80046*//*!*/;
+SET @@SESSION.GTID_NEXT= 'b3d7cbb4-05de-11f2-a32a-16b8fa410a9e:8'/*!*/;
+# at 276
+#270101 17:57:46 server id 1  end_log_pos 362 CRC32 0x1853660b 	Query	thread_id=10	exec_time=0	error_code=0
+SET TIMESTAMP=1798806466/*!*/;
+SET @@session.pseudo_thread_id=10/*!*/;
+SET @@session.foreign_key_checks=1, @@session.sql_auto_is_null=0, @@session.unique_checks=1, @@session.autocommit=1/*!*/;
+SET @@session.sql_mode=0/*!*/;
+SET @@session.auto_increment_increment=1, @@session.auto_increment_offset=1/*!*/;
+/*!\C latin1 *//*!*/;
+SET @@session.character_set_client=8,@@session.collation_connection=8,@@session.collation_server=255/*!*/;
+SET @@session.time_zone='+00:00'/*!*/;
+SET @@session.lc_time_names=0/*!*/;
+SET @@session.collation_database=DEFAULT/*!*/;
+/*!80011 SET @@session.default_collation_for_utf8mb4=255*//*!*/;
+BEGIN
+/*!*/;
+# at 362
+#270101 17:57:46 server id 1  end_log_pos 511 CRC32 0x08758ce4 	Table_map: `fixture`.`all_types` mapped to number 85
+# has_generated_invisible_primary_key=0
+# at 511
+#270101 17:57:46 server id 1  end_log_pos 1485 CRC32 0xae73d7c0 	Write_rows: table id 85 flags: STMT_END_F
+### INSERT INTO `fixture`.`all_types`
+### SET
+###   @1=1 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=12 /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=-56 (200) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=1234 /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=-5536 (60000) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=123456 /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=-777216 (16000000) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=1234567 /* INT meta=0 nullable=1 is_null=0 */
+###   @9=-294967296 (4000000000) /* INT meta=0 nullable=1 is_null=0 */
+###   @10=1234567890123 /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=-446744073709551616 (18000000000000000000) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=1.5                  /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=2.25 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=120.50 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=12345.678901234567890123456789012345 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=42 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=2027 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='2027:01:01' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='10:11:12' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='10:11:12.345' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='10:11:12.345678' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='2027-01-01 10:11:12' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='2027-01-01 10:11:12.345' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='2027-01-01 10:11:12.345678' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=1798798272 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=1798798272.345678 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='abc' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='wide char' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='hello' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='some text' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='medium text' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='plain' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='\x01\x02\x03\x04' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='ޭ��' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='\x00�\x00' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='����' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+### INSERT INTO `fixture`.`all_types`
+### SET
+###   @1=2 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=-128 (128) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=-1 (255) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=-32768 (32768) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=-1 (65535) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=-8388608 (8388608) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=-1 (16777215) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=-2147483648 (2147483648) /* INT meta=0 nullable=1 is_null=0 */
+###   @9=-1 (4294967295) /* INT meta=0 nullable=1 is_null=0 */
+###   @10=-9223372036854775808 (9223372036854775808) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=-1 (18446744073709551615) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=-3.5                 /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=-1.0000000000000000525e+300 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=-99999999.99 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=-0.000000000000000000000000000001 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=-999999999999999999 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=1901 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='1000:01:01' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='-838:59:59' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='-00:00:01.500' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='838:59:58.999999' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='1000-01-01 00:00:00' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='9999-12-31 23:59:59.999' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='9999-12-31 23:59:59.999999' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=1 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=2147483647.999999 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='à¤¨à¤®à¤¸à¥à¤¤à¥‡' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='it\'s ðŸ˜€' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='x' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+### INSERT INTO `fixture`.`all_types`
+### SET
+###   @1=3 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=NULL /* TINYINT meta=0 nullable=1 is_null=1 */
+###   @3=NULL /* TINYINT meta=0 nullable=1 is_null=1 */
+###   @4=NULL /* SHORTINT meta=0 nullable=1 is_null=1 */
+###   @5=NULL /* SHORTINT meta=0 nullable=1 is_null=1 */
+###   @6=NULL /* MEDIUMINT meta=0 nullable=1 is_null=1 */
+###   @7=NULL /* MEDIUMINT meta=0 nullable=1 is_null=1 */
+###   @8=NULL /* INT meta=0 nullable=1 is_null=1 */
+###   @9=NULL /* INT meta=0 nullable=1 is_null=1 */
+###   @10=NULL /* LONGINT meta=0 nullable=1 is_null=1 */
+###   @11=NULL /* LONGINT meta=0 nullable=1 is_null=1 */
+###   @12=NULL /* FLOAT meta=4 nullable=1 is_null=1 */
+###   @13=NULL /* DOUBLE meta=8 nullable=1 is_null=1 */
+###   @14=NULL /* DECIMAL(10,2) meta=2562 nullable=1 is_null=1 */
+###   @15=NULL /* DECIMAL(65,30) meta=16670 nullable=1 is_null=1 */
+###   @16=NULL /* DECIMAL(18,0) meta=4608 nullable=1 is_null=1 */
+###   @17=NULL /* YEAR meta=0 nullable=1 is_null=1 */
+###   @18=NULL /* DATE meta=0 nullable=1 is_null=1 */
+###   @19=NULL /* TIME(0) meta=0 nullable=1 is_null=1 */
+###   @20=NULL /* TIME(3) meta=3 nullable=1 is_null=1 */
+###   @21=NULL /* TIME(6) meta=6 nullable=1 is_null=1 */
+###   @22=NULL /* DATETIME(0) meta=0 nullable=1 is_null=1 */
+###   @23=NULL /* DATETIME(3) meta=3 nullable=1 is_null=1 */
+###   @24=NULL /* DATETIME(6) meta=6 nullable=1 is_null=1 */
+###   @25=NULL /* TIMESTAMP(0) meta=0 nullable=1 is_null=1 */
+###   @26=NULL /* TIMESTAMP(6) meta=6 nullable=1 is_null=1 */
+###   @27=NULL /* STRING(40) meta=65064 nullable=1 is_null=1 */
+###   @28=NULL /* STRING(1020) meta=52988 nullable=1 is_null=1 */
+###   @29=NULL /* VARSTRING(200) meta=200 nullable=1 is_null=1 */
+###   @30=NULL /* VARSTRING(4000) meta=4000 nullable=1 is_null=1 */
+###   @31=NULL /* BLOB/TEXT meta=2 nullable=1 is_null=1 */
+###   @32=NULL /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=1 */
+###   @33=NULL /* VARSTRING(20) meta=20 nullable=1 is_null=1 */
+###   @34=NULL /* STRING(4) meta=65028 nullable=1 is_null=1 */
+###   @35=NULL /* VARSTRING(20) meta=20 nullable=1 is_null=1 */
+###   @36=NULL /* BLOB/TEXT meta=2 nullable=1 is_null=1 */
+###   @37=NULL /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=1 */
+### INSERT INTO `fixture`.`all_types`
+### SET
+###   @1=4 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=0 /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=0 /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=0 /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=0 /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=0 /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=0 /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=0 /* INT meta=0 nullable=1 is_null=0 */
+###   @9=0 /* INT meta=0 nullable=1 is_null=0 */
+###   @10=0 /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=0 /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=0                    /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=0 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=0.00 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=0.000000000000000000000000000000 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=0 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=1900 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='0000:00:00' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='00:00:00' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='00:00:00.000' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='00:00:00.000000' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='0000-00-00 00:00:00' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='0000-00-00 00:00:00.000' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='0000-00-00 00:00:00.000000' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=0 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=0.000000 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='a' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='b' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='c' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='d' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='e' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='f' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='g' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='\x00' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='\x00' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='\x00' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+# at 1485
+#270101 17:57:46 server id 1  end_log_pos 1516 CRC32 0x3316820c 	Xid = 14
+COMMIT/*!*/;
+# at 1516
+#270101 17:57:46 server id 1  end_log_pos 1595 CRC32 0x7cadffe8 	GTID	last_committed=1	sequence_number=2	rbr_only=yes	original_committed_timestamp=1798806466669393	immediate_commit_timestamp=1798806466669393	transaction_length=1452
+/*!50718 SET TRANSACTION ISOLATION LEVEL READ COMMITTED*//*!*/;
+# original_commit_timestamp=1798806466669393 (2027-01-01 17:57:46.669393 IST)
+# immediate_commit_timestamp=1798806466669393 (2027-01-01 17:57:46.669393 IST)
+/*!80001 SET @@session.original_commit_timestamp=1798806466669393*//*!*/;
+/*!80014 SET @@session.original_server_version=80046*//*!*/;
+/*!80014 SET @@session.immediate_server_version=80046*//*!*/;
+SET @@SESSION.GTID_NEXT= 'b3d7cbb4-05de-11f2-a32a-16b8fa410a9e:9'/*!*/;
+# at 1595
+#270101 17:57:46 server id 1  end_log_pos 1690 CRC32 0x0b5d0c3f 	Query	thread_id=10	exec_time=0	error_code=0
+SET TIMESTAMP=1798806466/*!*/;
+BEGIN
+/*!*/;
+# at 1690
+#270101 17:57:46 server id 1  end_log_pos 1839 CRC32 0x79dbceb7 	Table_map: `fixture`.`all_types` mapped to number 85
+# has_generated_invisible_primary_key=0
+# at 1839
+#270101 17:57:46 server id 1  end_log_pos 2937 CRC32 0xf3a738f5 	Update_rows: table id 85 flags: STMT_END_F
+### UPDATE `fixture`.`all_types`
+### WHERE
+###   @1=1 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=12 /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=-56 (200) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=1234 /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=-5536 (60000) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=123456 /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=-777216 (16000000) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=1234567 /* INT meta=0 nullable=1 is_null=0 */
+###   @9=-294967296 (4000000000) /* INT meta=0 nullable=1 is_null=0 */
+###   @10=1234567890123 /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=-446744073709551616 (18000000000000000000) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=1.5                  /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=2.25 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=120.50 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=12345.678901234567890123456789012345 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=42 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=2027 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='2027:01:01' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='10:11:12' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='10:11:12.345' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='10:11:12.345678' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='2027-01-01 10:11:12' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='2027-01-01 10:11:12.345' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='2027-01-01 10:11:12.345678' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=1798798272 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=1798798272.345678 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='abc' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='wide char' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='hello' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='some text' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='medium text' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='plain' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='\x01\x02\x03\x04' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='ޭ��' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='\x00�\x00' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='����' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+### SET
+###   @1=1 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=12 /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=-56 (200) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=1234 /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=-5536 (60000) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=123456 /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=-777216 (16000000) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=1234568 /* INT meta=0 nullable=1 is_null=0 */
+###   @9=-294967296 (4000000000) /* INT meta=0 nullable=1 is_null=0 */
+###   @10=1234567890123 /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=-446744073709551616 (18000000000000000000) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=1.5                  /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=2.25 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=0.01 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=12345.678901234567890123456789012345 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=42 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=2027 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='2027:01:01' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='10:11:12' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='10:11:12.345' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='10:11:12.345678' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='2027-01-01 10:11:12' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='2027-01-01 10:11:12.345' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='2027-06-30 23:59:59.000001' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=1798798272 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=1798798272.345678 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='abc' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='wide char' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='updated' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='some text' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='medium text' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='plain' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='\x01\x02\x03\x04' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='ޭ��' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='\x00�\x00' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='����' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+# at 2937
+#270101 17:57:46 server id 1  end_log_pos 2968 CRC32 0xf699b27c 	Xid = 15
+COMMIT/*!*/;
+# at 2968
+#270101 17:57:46 server id 1  end_log_pos 3047 CRC32 0xc493cc54 	GTID	last_committed=2	sequence_number=3	rbr_only=yes	original_committed_timestamp=1798806466671902	immediate_commit_timestamp=1798806466671902	transaction_length=597
+/*!50718 SET TRANSACTION ISOLATION LEVEL READ COMMITTED*//*!*/;
+# original_commit_timestamp=1798806466671902 (2027-01-01 17:57:46.671902 IST)
+# immediate_commit_timestamp=1798806466671902 (2027-01-01 17:57:46.671902 IST)
+/*!80001 SET @@session.original_commit_timestamp=1798806466671902*//*!*/;
+/*!80014 SET @@session.original_server_version=80046*//*!*/;
+/*!80014 SET @@session.immediate_server_version=80046*//*!*/;
+SET @@SESSION.GTID_NEXT= 'b3d7cbb4-05de-11f2-a32a-16b8fa410a9e:10'/*!*/;
+# at 3047
+#270101 17:57:46 server id 1  end_log_pos 3125 CRC32 0xaa0e4092 	Query	thread_id=10	exec_time=0	error_code=0
+SET TIMESTAMP=1798806466/*!*/;
+BEGIN
+/*!*/;
+# at 3125
+#270101 17:57:46 server id 1  end_log_pos 3274 CRC32 0xdff1f7b0 	Table_map: `fixture`.`all_types` mapped to number 85
+# has_generated_invisible_primary_key=0
+# at 3274
+#270101 17:57:46 server id 1  end_log_pos 3534 CRC32 0x29586d17 	Delete_rows: table id 85 flags: STMT_END_F
+### DELETE FROM `fixture`.`all_types`
+### WHERE
+###   @1=2 /* INT meta=0 nullable=0 is_null=0 */
+###   @2=-128 (128) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @3=-1 (255) /* TINYINT meta=0 nullable=1 is_null=0 */
+###   @4=-32768 (32768) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @5=-1 (65535) /* SHORTINT meta=0 nullable=1 is_null=0 */
+###   @6=-8388608 (8388608) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @7=-1 (16777215) /* MEDIUMINT meta=0 nullable=1 is_null=0 */
+###   @8=-2147483648 (2147483648) /* INT meta=0 nullable=1 is_null=0 */
+###   @9=-1 (4294967295) /* INT meta=0 nullable=1 is_null=0 */
+###   @10=-9223372036854775808 (9223372036854775808) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @11=-1 (18446744073709551615) /* LONGINT meta=0 nullable=1 is_null=0 */
+###   @12=-3.5                 /* FLOAT meta=4 nullable=1 is_null=0 */
+###   @13=-1.0000000000000000525e+300 /* DOUBLE meta=8 nullable=1 is_null=0 */
+###   @14=-99999999.99 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+###   @15=-0.000000000000000000000000000001 /* DECIMAL(65,30) meta=16670 nullable=1 is_null=0 */
+###   @16=-999999999999999999 /* DECIMAL(18,0) meta=4608 nullable=1 is_null=0 */
+###   @17=1901 /* YEAR meta=0 nullable=1 is_null=0 */
+###   @18='1000:01:01' /* DATE meta=0 nullable=1 is_null=0 */
+###   @19='-838:59:59' /* TIME(0) meta=0 nullable=1 is_null=0 */
+###   @20='-00:00:01.500' /* TIME(3) meta=3 nullable=1 is_null=0 */
+###   @21='838:59:58.999999' /* TIME(6) meta=6 nullable=1 is_null=0 */
+###   @22='1000-01-01 00:00:00' /* DATETIME(0) meta=0 nullable=1 is_null=0 */
+###   @23='9999-12-31 23:59:59.999' /* DATETIME(3) meta=3 nullable=1 is_null=0 */
+###   @24='9999-12-31 23:59:59.999999' /* DATETIME(6) meta=6 nullable=1 is_null=0 */
+###   @25=1 /* TIMESTAMP(0) meta=0 nullable=1 is_null=0 */
+###   @26=2147483647.999999 /* TIMESTAMP(6) meta=6 nullable=1 is_null=0 */
+###   @27='' /* STRING(40) meta=65064 nullable=1 is_null=0 */
+###   @28='à¤¨à¤®à¤¸à¥à¤¤à¥‡' /* STRING(1020) meta=52988 nullable=1 is_null=0 */
+###   @29='it\'s ðŸ˜€' /* VARSTRING(200) meta=200 nullable=1 is_null=0 */
+###   @30='' /* VARSTRING(4000) meta=4000 nullable=1 is_null=0 */
+###   @31='' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @32='' /* MEDIUMBLOB/MEDIUMTEXT meta=3 nullable=1 is_null=0 */
+###   @33='x' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @34='' /* STRING(4) meta=65028 nullable=1 is_null=0 */
+###   @35='' /* VARSTRING(20) meta=20 nullable=1 is_null=0 */
+###   @36='' /* BLOB/TEXT meta=2 nullable=1 is_null=0 */
+###   @37='' /* LONGBLOB/LONGTEXT meta=4 nullable=1 is_null=0 */
+# at 3534
+#270101 17:57:46 server id 1  end_log_pos 3565 CRC32 0x9d2b930e 	Xid = 16
+COMMIT/*!*/;
+# at 3565
+#270101 17:57:46 server id 1  end_log_pos 3612 CRC32 0xdb3013d3 	Rotate to mysql-bin.000005  pos: 4
+SET @@SESSION.GTID_NEXT= 'AUTOMATIC' /* added by mysqlbinlog */ /*!*/;
+DELIMITER ;
+# End of log file
+/*!50003 SET COMPLETION_TYPE=@OLD_COMPLETION_TYPE*/;
+/*!50530 SET @@SESSION.PSEUDO_SLAVE_MODE=0*/;

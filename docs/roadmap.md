@@ -9,7 +9,7 @@ One process per source server; the binlog is a single ordered stream, so no dist
 | Step | Scope |
 |---|---|
 | 1.1 | Binlog framing: event headers, checksums, TABLE_MAP, GTID, rotate; skip row events of uncaptured tables from their table id |
-| 1.2 | Row decoding for all MySQL column types into Arrow record batches, with a parity test suite against a reference decoder |
+| 1.2 | Row decoding for all MySQL column types into Arrow record batches, with a parity test suite against a reference decoder (`mysqlbinlog`). Done: numeric, decimal, temporal, string and binary types. Next: `JSON`, `ENUM`, `SET`, `BIT`, spatial types |
 | 1.3 | Binlog streaming over the replication protocol (`COM_BINLOG_DUMP_GTID`), reconnect and resume from GTID or file/position |
 | 1.4 | Schema tracking from DDL (`QUERY` events) and initial schema from the source |
 | 1.5 | Initial snapshot without table locks (chunked, low/high watermark), merged with the binlog |

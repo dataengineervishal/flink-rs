@@ -15,14 +15,17 @@
 //! MySQL binlog reader.
 //!
 //! [`BinlogReader`] frames a row-based binlog into events and verifies their CRC32 checksums;
-//! [`RawEvent::parse`] decodes the events needed to follow the stream. Row events are not decoded
-//! here: their table id is read first, so [`CaptureFilter`] can skip the events of uncaptured
-//! tables without touching their rows.
+//! [`RawEvent::parse`] decodes the events needed to follow the stream. A row event's table id is
+//! read first, so [`CaptureFilter`] can skip the events of uncaptured tables without touching their
+//! rows; [`RowDecoder`] decodes the rows of captured tables into Apache Arrow record batches.
 
+mod body;
 mod error;
 mod event;
 mod filter;
 mod reader;
+mod rows;
+pub mod table_map;
 
 pub use error::{Error, Result};
 pub use event::{
@@ -30,3 +33,5 @@ pub use event::{
 };
 pub use filter::CaptureFilter;
 pub use reader::{BinlogReader, RawEvent};
+pub use rows::{RowChanges, RowDecoder};
+pub use table_map::Column;

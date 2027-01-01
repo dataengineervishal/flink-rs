@@ -12,12 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use flink_rs_core::TableId;
-
+use crate::body::{Body, array};
 use crate::error::{Error, Result};
 use crate::event::{
-    Event, EventHeader, EventType, Gtid, HEADER_LEN, Query, Rotate, RowsEvent, RowsKind, TableMap,
+    Event, EventHeader, EventType, Gtid, HEADER_LEN, Query, Rotate, RowsEvent, RowsKind,
 };
+use crate::table_map;
 
 const MAGIC: &[u8; 4] = b"\xfebin";
 const CHECKSUM_LEN: usize = 4;
@@ -158,21 +158,7 @@ impl<'a> RawEvent<'a> {
                     checksum: self.checksum,
                 }
             }
-            EventType::TableMap => {
-                let table_id = body.u48("table id")?;
-                body.take(2, "flags")?;
-                let database = body.name("database name")?;
-                let table = body.name("table name")?;
-                let columns = body.packed_int("column count")?;
-                let columns =
-                    usize::try_from(columns).map_err(|_| body.malformed("column count"))?;
-                let column_types = body.take(columns, "column types")?.to_vec();
-                Event::TableMap(TableMap {
-                    table_id,
-                    table: TableId::new(database, table),
-                    column_types,
-                })
-            }
+            EventType::TableMap => Event::TableMap(table_map::parse(&mut body)?),
             EventType::WriteRows | EventType::UpdateRows | EventType::DeleteRows => {
                 let kind = match event_type {
                     EventType::WriteRows => RowsKind::Write,
@@ -183,6 +169,8 @@ impl<'a> RawEvent<'a> {
                 Event::Rows(RowsEvent {
                     kind,
                     table_id,
+                    // version 2 row events (type codes 30-32) carry an extra-data block
+                    has_extra_data: self.header.type_code >= 30,
                     payload: body.bytes,
                 })
             }
@@ -229,68 +217,5 @@ impl<'a> RawEvent<'a> {
             other => Event::Other(other),
         };
         Ok(event)
-    }
-}
-
-fn array<const N: usize>(bytes: &[u8]) -> [u8; N] {
-    let mut out = [0; N];
-    out.copy_from_slice(bytes);
-    out
-}
-
-/// Reads an event body front to back, reporting short bodies as [`Error::Malformed`].
-struct Body<'a> {
-    bytes: &'a [u8],
-    event_type: &'static str,
-    position: u64,
-}
-
-impl<'a> Body<'a> {
-    fn malformed(&self, reason: &'static str) -> Error {
-        Error::Malformed {
-            event_type: self.event_type,
-            position: self.position,
-            reason,
-        }
-    }
-
-    fn take(&mut self, n: usize, what: &'static str) -> Result<&'a [u8]> {
-        if self.bytes.len() < n {
-            return Err(self.malformed(what));
-        }
-        let (taken, rest) = self.bytes.split_at(n);
-        self.bytes = rest;
-        Ok(taken)
-    }
-
-    fn u48(&mut self, what: &'static str) -> Result<u64> {
-        let b = self.take(6, what)?;
-        Ok(u64::from_le_bytes([
-            b[0], b[1], b[2], b[3], b[4], b[5], 0, 0,
-        ]))
-    }
-
-    /// A length-prefixed, NUL-terminated name, as TABLE_MAP writes database and table names.
-    fn name(&mut self, what: &'static str) -> Result<String> {
-        let len = usize::from(self.take(1, what)?[0]);
-        let name = self.take(len, what)?;
-        self.take(1, what)?;
-        Ok(String::from_utf8_lossy(name).into_owned())
-    }
-
-    /// MySQL's length-encoded integer.
-    fn packed_int(&mut self, what: &'static str) -> Result<u64> {
-        let first = self.take(1, what)?[0];
-        let width = match first {
-            0..=250 => return Ok(u64::from(first)),
-            252 => 2,
-            253 => 3,
-            254 => 8,
-            _ => return Err(self.malformed(what)),
-        };
-        let b = self.take(width, what)?;
-        let mut out = [0u8; 8];
-        out[..width].copy_from_slice(b);
-        Ok(u64::from_le_bytes(out))
     }
 }

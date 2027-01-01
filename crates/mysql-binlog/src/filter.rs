@@ -60,7 +60,7 @@ mod tests {
         TableMap {
             table_id,
             table: TableId::new("shop", table),
-            column_types: vec![3],
+            columns: Vec::new(),
         }
     }
 
