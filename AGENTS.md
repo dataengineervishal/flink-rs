@@ -134,21 +134,26 @@ real systems, against Apache Flink.
 ## 10. Stay in sync with Apache Flink
 
 flink-rs is meant to join the Apache Flink project, so it follows Flink and Flink CDC closely instead of drifting
-into its own dialect.
+into its own dialect. [roadmap/flink-sync.md](roadmap/flink-sync.md) records the upstream versions tracked, the concept mapping and the
+upstream changes reviewed.
 
 - **Same concepts and names:** checkpoints, barriers, savepoints, operators, sources, sinks, backpressure and
-  watermarks mean what they mean in Flink, and the code uses Flink's terms.
+  watermarks mean what they mean in Flink, and the code uses Flink's terms (mapping in `flink-sync.md`).
 - **Same semantics:** delivery guarantees, the MySQL source's startup modes and incremental snapshot algorithm,
   the Iceberg sink's commit protocol and table layout behave as in Flink CDC and Flink's Iceberg connector, unless
   the roadmap records an intended difference approved by the PMC.
 - **Same surface where users meet it:** pipeline options follow Flink CDC's pipeline YAML, and metric names follow
   Flink's (`busyTimeMsPerSecond`, `backPressuredTimeMsPerSecond`, `currentFetchEventTimeLag`, checkpoint metrics),
   so configurations, dashboards and alerts carry over.
-- **Check the logic against upstream `master`:** when implementing or changing a component that has a Flink or
-  Flink CDC counterpart, or whenever behavior is in doubt, read the current `master` code of `apache/flink` and
-  `apache/flink-cdc` (not an older release), so the logic matches theirs and includes their newest fixes and
-  optimizations. Rustdoc of such a component names its counterpart (for example "corresponds to
-  `MySqlSourceReader` in Flink CDC").
+- **Reference and check the upstream code:** rustdoc of a component that corresponds to a Flink or Flink CDC class
+  names it (for example "corresponds to `MySqlSourceReader` in Flink CDC"). When implementing or changing such a
+  component, or whenever behavior is in doubt, read its current `master` code to check the logic.
+- **Track upstream `master`, not a release:** follow the `master` branches of `apache/flink` and
+  `apache/flink-cdc`, so the newest optimizations and fixes are what we match and measure against. Review new
+  upstream commits and resolved issues of the components we mirror (MySQL CDC, Iceberg sink, checkpointing,
+  runtime) regularly and before each roadmap iteration is closed, turn relevant fixes and behavior changes into
+  roadmap tasks (rule 7), and log each review with the upstream commit in `flink-sync.md`. Parity tests and
+  benchmarks run against a recent `master` build and record its exact commit.
 - **Give back:** fixes that also apply to Flink or Flink CDC are proposed upstream (JIRA issue and pull request),
   as with FLINK-39200.
 - **Same behavior, not the same implementation:** matching Flink's behavior never means copying its
